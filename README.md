@@ -54,6 +54,17 @@ uv run python -m ticket_triage --live "I cannot sign into my account."
 
 Live mode sends the ticket to the configured model provider and may incur API charges. Use synthetic tickets only. A model response is a **suggestion**, not an automated support decision. The tool does not connect to any ticketing system or perform any external action.
 
+### Live-model smoke test
+
+On December 15, 2026, both configured providers successfully classified the same synthetic billing ticket and returned schema-valid results with human review required.
+
+| Model | Category | Priority | End-to-end elapsed time |
+| --- | --- | --- | ---: |
+| GPT-6.2 Sol | Billing | Medium | 5.48 s |
+| Claude Sonnet 5.5 | Billing | Medium | 3.57 s |
+
+Both suggested verifying the reported duplicate charge before taking action. The [smoke-test record](examples/live-smoke-test.md) includes the input and actual outputs. Timing is one locally measured CLI run per provider, including startup and network overhead; it is not a performance benchmark. Model availability depends on your API account.
+
 ### Tests
 
 ```bash

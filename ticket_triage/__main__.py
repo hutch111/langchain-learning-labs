@@ -19,7 +19,7 @@ def main() -> int:
             from langchain.chat_models import init_chat_model
 
             load_dotenv()
-            model_name = os.environ.get("LANGCHAIN_MODEL", "openai:gpt-4o-mini")
+            model_name = os.environ.get("LANGCHAIN_MODEL", "openai:gpt-6.2-sol")
             model = init_chat_model(model_name)
             result = triage_with_model(ticket, model)
             print(f"Mode: live model ({model_name})", file=sys.stderr)
