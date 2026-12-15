@@ -42,6 +42,31 @@ The offline baseline runs without API credentials. Example JSON:
 }
 ```
 
+### Web dashboard
+
+Run the interactive dashboard on your own computer:
+
+```bash
+uv run python -m ticket_triage.dashboard
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Select the free offline keyword baseline, GPT-6.2 Sol, Claude Sonnet 5.5, or any combination. Compare proposed classifications and actions, inspect validated JSON, measure per-model response times, and export the run as a JSON file. The UI uses sample tickets or your own synthetic examples.
+
+![Triage Lab dashboard comparing two live models](docs/dashboard-preview.png)
+
+The Python server binds to loopback only. Keys remain in the server-side environment, and the browser receives readiness flags rather than secret values. Live mode sends the supplied ticket to the selected providers and can incur charges. The server does not save ticket history; JSON export is an explicit local download. This is a learning tool, not a publicly deployable authenticated service.
+
+Stop the local server with Ctrl+C in the Terminal running it.
+
+Optional Playwright browser smoke test:
+
+```bash
+uv run --with playwright playwright install chromium
+uv run --with playwright python -m tests.browser_smoke
+```
+
+Add `--live` only when you intend to test real provider calls using your configured keys. It tests one synthetic ticket with both providers. The ordinary unit tests and default browser test make no paid calls.
+
 ### Try a real model
 
 Copy `.env.example` to `.env` (do not overwrite an existing configuration), then set either your OpenAI or Anthropic API key and a supported model ID. Do not commit the `.env` file.

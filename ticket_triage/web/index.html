@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Triage Lab — Model evaluation workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="Triage Lab home">
+      <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Triage<span class="brand-accent">Lab</span></span>
+    </a>
+    <div class="topbar-right"><span class="local"><i></i> Local workspace</span><a class="repo-link" href="https://github.com/hutch111/langchain-learning-labs" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+  </div>
+</header>
+<main class="main">
+  <section class="intro">
+    <div><h1>Support ticket triage</h1><p>Compare model classifications and routing recommendations.</p></div>
+    <div class="intro-status"><span class="status-dot"></span><span id="connection-status" role="status">Checking model configuration…</span></div>
+  </section>
+  <div class="workspace">
+    <section class="input-panel panel" aria-labelledby="input-title">
+      <div class="panel-heading"><h2 id="input-title">Ticket input</h2><button class="subtle-button" id="reset" type="button">Reset</button></div>
+      <form id="triage-form">
+        <label for="ticket" class="field-label">Support ticket</label>
+        <textarea id="ticket" rows="7" maxlength="8000" required placeholder="Describe a support request…" spellcheck="true">I was charged twice for my monthly subscription. Both charges appear on my statement, and I need help correcting the duplicate charge.</textarea>
+        <div class="field-bottom"><span>Use synthetic tickets only.</span><span id="char-count">0 / 8,000</span></div>
+        <div class="sample-label">Try a sample</div>
+        <div class="samples" id="samples">
+          <button type="button" data-sample="billing">Billing</button>
+          <button type="button" data-sample="access">Access</button>
+          <button type="button" data-sample="technical">Outage</button>
+          <button type="button" data-sample="security">Security</button>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="model-heading"><span class="field-label">Models</span><button type="button" class="subtle-button" id="select-live" disabled>Compare live models</button></div>
+        <div id="model-list" class="model-list" role="group" aria-label="Select models"><p class="muted">Loading…</p></div>
+        <div class="call-note" id="call-note">Offline baseline runs locally. No API calls.</div>
+        <button type="submit" id="run" class="primary-button" disabled><span id="run-label">Run triage</span><span class="run-icon" aria-hidden="true">→</span></button>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+    <section class="output-panel" aria-labelledby="output-title">
+      <div class="output-heading"><div><h2 id="output-title">Results</h2><p id="run-meta">Model outputs appear here after a run.</p></div><button type="button" class="export-button" id="export" disabled><span aria-hidden="true">↓</span> Export JSON</button></div>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-illustration" aria-hidden="true"><div class="mini-card mini-left"><i></i><b></b><b></b><b></b></div><div class="mini-card mini-right"><i></i><b></b><b></b><b></b></div><div class="empty-divider"></div></div>
+        <h3>No results yet</h3><p>Select a model and run a ticket to see its category, priority, recommended action, and response time.</p>
+      </div>
+      <div id="busy-state" class="busy-state" role="status" hidden><span class="spinner"></span><h3>Running selected models</h3><p>Live APIs may take a moment. Results are isolated by provider.</p></div>
+      <div id="comparison" class="comparison" hidden></div>
+      <div id="result-grid" class="result-grid" aria-live="polite"></div>
+      <div id="review-note" class="review-note" hidden><span class="review-icon" aria-hidden="true">!</span><div><strong>Human review required</strong><p>Model outputs are routing suggestions. Verify the issue before taking any action.</p></div></div>
+    </section>
+  </div>
+  <footer>LangChain learning labs <span>·</span> Structured output evaluation <span>·</span> No tickets are saved by the server.</footer>
+</main>
+</body>
+</html>

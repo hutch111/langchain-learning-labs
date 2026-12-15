@@ -42,7 +42,7 @@ class TriageTests(unittest.TestCase):
             "suggested_action": "Route to billing", "needs_human_review": False,
         }
         result = triage_with_model("Invoice issue", model)
-        model.with_structured_output.assert_called_once_with(TriageResult)
+        model.with_structured_output.assert_called_once_with(TriageResult, method="json_schema")
         messages = stub.invoke.call_args.args[0]
         self.assertEqual(messages[0].type, "system")
         self.assertEqual(messages[1].content, "Invoice issue")

@@ -39,7 +39,7 @@ def triage_with_model(ticket: str, model) -> TriageResult:
     ticket = validate_ticket(ticket)
     from langchain_core.messages import HumanMessage, SystemMessage
 
-    structured = model.with_structured_output(TriageResult)
+    structured = model.with_structured_output(TriageResult, method="json_schema")
     result = structured.invoke([
         SystemMessage(content=SYSTEM_PROMPT),
         HumanMessage(content=ticket),
