@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light"><title>Batch evaluation — TriageLab</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/batch.css"><script src="/batch.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="/" aria-label="Triage Lab home"><span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Triage<span class="brand-accent">Lab</span></span></a>
+  <nav class="top-nav" aria-label="Workspace"><a href="/">Single ticket</a><a href="/batch" class="active" aria-current="page">Batch evaluation</a></nav>
+  <div class="topbar-right"><span class="local"><i></i> Local workspace</span><a class="repo-link" href="https://github.com/hutch111/langchain-learning-labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</div></header>
+<main class="main batch-main">
+  <section class="intro"><div><h1>Batch evaluation</h1><p>Measure classification accuracy against a labeled ticket dataset.</p></div><div class="intro-status"><span class="status-dot"></span><span id="connection-status" role="status">Checking model configuration…</span></div></section>
+  <div class="batch-setup">
+    <section class="panel dataset-panel">
+      <div class="panel-heading"><h2>Evaluation dataset</h2><a class="subtle-button" href="/examples/batch-tickets.csv" download>Download sample CSV ↓</a></div>
+      <label class="upload-zone" for="csv-file"><span class="upload-icon" aria-hidden="true">↑</span><strong id="file-name">Choose a labeled CSV file</strong><span>Up to 25 tickets · 512 KiB maximum</span><input id="csv-file" type="file" accept=".csv,text/csv" aria-label="Choose CSV file"></label>
+      <div class="dataset-actions"><button type="button" class="export-button" id="load-sample">Load sample dataset</button><span id="dataset-count" class="dataset-count">No dataset loaded</span></div>
+      <div class="schema-note"><strong>Required columns</strong><div><code>ticket</code> <code>expected_category</code> <code>expected_priority</code></div><p>Optional: <code>id</code>. Use synthetic tickets only; labels remain local.</p></div>
+      <details id="preview-details" hidden><summary>Preview dataset</summary><div class="table-scroll"><table class="preview-table"><thead><tr><th>ID</th><th>Ticket</th><th>Category</th><th>Priority</th></tr></thead><tbody id="preview-body"></tbody></table></div></details>
+      <p id="dataset-error" class="form-error" role="alert" hidden></p>
+    </section>
+    <section class="panel batch-model-panel">
+      <div class="panel-heading"><h2>Evaluation models</h2><button type="button" class="subtle-button" id="select-live" disabled>Compare live models</button></div>
+      <div id="model-list" class="model-list" role="group" aria-label="Select models"><p class="muted">Loading…</p></div>
+      <div class="call-note" id="call-note">Offline baseline runs locally. No API calls.</div>
+      <label class="consent" id="consent-row" hidden><input type="checkbox" id="confirm-live"><span>I understand selected live models will receive the ticket text and may incur charges.</span></label>
+      <button class="primary-button" id="run-batch" type="button" disabled>Run batch evaluation <span aria-hidden="true">→</span></button>
+      <p id="batch-error" class="form-error" role="alert" hidden></p>
+    </section>
+  </div>
+  <section class="batch-results" aria-labelledby="results-title">
+    <div class="output-heading"><div><h2 id="results-title">Evaluation results</h2><p id="run-meta">Load a labeled dataset and select models to begin.</p></div><div class="result-actions"><button type="button" class="export-button" id="view-recorded">View recorded run</button><button type="button" class="export-button" id="cancel" hidden>Stop batch</button><button type="button" class="export-button" id="export-csv" disabled>↓ CSV</button><button type="button" class="export-button" id="export-json" disabled>↓ JSON</button></div></div>
+    <div class="progress-panel" id="progress-panel" hidden><div class="progress-text"><strong id="progress-label">Preparing evaluation…</strong><span id="progress-count">0 / 0</span></div><progress id="progress-bar" value="0" max="1"></progress><p id="progress-message" role="status">Processing tickets. Live API calls may take a moment.</p></div>
+    <div class="empty-state batch-empty" id="empty-state"><div class="batch-empty-icon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><h3>No evaluations yet</h3><p>Run a labeled dataset to compare category accuracy, priority accuracy and exact matches across models.</p></div>
+    <div id="scorecards" class="scorecards"></div>
+    <div id="table-panel" class="panel table-panel" hidden><div class="table-heading"><div><h3>Ticket-level results</h3><p>Expected labels vs. model predictions</p></div><label class="filter-label"><input type="checkbox" id="mismatch-only"> Mismatches &amp; errors only</label></div><div class="table-scroll"><table class="result-table"><thead id="result-head"></thead><tbody id="result-body"></tbody></table></div><p class="no-matches" id="no-matches" hidden>No results match this filter.</p><div class="table-footnote">Accuracy = correct predictions ÷ attempted tickets, including provider failures. Exact match requires both labels to be correct. Average time uses successful runs only.</div></div>
+  </section>
+  <footer>LangChain learning labs <span>·</span> Labeled classification evaluation <span>·</span> Latest batch held in local memory until the next run or server restart.</footer>
+</main></body></html>

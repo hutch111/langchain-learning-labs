@@ -1,0 +1,1113 @@
+{
+  "job_id": "recorded-2026-12-15",
+  "status": "completed",
+  "created_at": "2026-12-15T19:55:52.655365+00:00",
+  "total": 15,
+  "completed": 15,
+  "cancel_requested": false,
+  "models": [
+    {
+      "id": "baseline",
+      "label": "Offline baseline",
+      "provider": "Local rules",
+      "model": "keyword-baseline",
+      "live": false,
+      "ready": true
+    },
+    {
+      "id": "openai",
+      "label": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "model": "openai:gpt-6.2-sol",
+      "live": true,
+      "ready": true
+    },
+    {
+      "id": "anthropic",
+      "label": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "model": "anthropic:claude-sonnet-5-5",
+      "live": true,
+      "ready": true
+    }
+  ],
+  "summary": [
+    {
+      "id": "baseline",
+      "label": "Offline baseline",
+      "provider": "Local rules",
+      "model": "keyword-baseline",
+      "live": false,
+      "ready": true,
+      "attempted": 15,
+      "valid": 15,
+      "failed": 0,
+      "category_correct": 10,
+      "priority_correct": 10,
+      "joint_correct": 10,
+      "category_accuracy": 66.7,
+      "priority_accuracy": 66.7,
+      "joint_accuracy": 66.7,
+      "avg_elapsed_ms": 0
+    },
+    {
+      "id": "openai",
+      "label": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "model": "openai:gpt-6.2-sol",
+      "live": true,
+      "ready": true,
+      "attempted": 15,
+      "valid": 15,
+      "failed": 0,
+      "category_correct": 15,
+      "priority_correct": 15,
+      "joint_correct": 15,
+      "category_accuracy": 100.0,
+      "priority_accuracy": 100.0,
+      "joint_accuracy": 100.0,
+      "avg_elapsed_ms": 2144
+    },
+    {
+      "id": "anthropic",
+      "label": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "model": "anthropic:claude-sonnet-5-5",
+      "live": true,
+      "ready": true,
+      "attempted": 15,
+      "valid": 15,
+      "failed": 0,
+      "category_correct": 15,
+      "priority_correct": 13,
+      "joint_correct": 13,
+      "category_accuracy": 100.0,
+      "priority_accuracy": 86.7,
+      "joint_accuracy": 86.7,
+      "avg_elapsed_ms": 2234
+    }
+  ],
+  "rows": [
+    {
+      "id": "T001",
+      "ticket": "I was charged twice on my latest invoice. Please investigate the duplicate transaction.",
+      "expected_category": "billing",
+      "expected_priority": "medium",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "medium",
+            "summary": "I was charged twice on my latest invoice. Please investigate the duplicate transaction.",
+            "suggested_action": "Ask the billing team to review the relevant transaction.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 3942,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "medium",
+            "summary": "The customer reports being charged twice for their latest invoice.",
+            "suggested_action": "Have the billing team review the payment records for the latest invoice to verify whether a duplicate charge occurred.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 3957,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "medium",
+            "summary": "Customer reports being charged twice on their latest invoice and requests an investigation into the duplicate transaction.",
+            "suggested_action": "Have a billing team member review the customer's latest invoice and payment records to confirm whether a duplicate charge occurred, then follow up with the customer on the findings.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T002",
+      "ticket": "I am locked out of my account and cannot sign in to finish today's work.",
+      "expected_category": "access",
+      "expected_priority": "high",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "I am locked out of my account and cannot sign in to finish today's work.",
+            "suggested_action": "Verify identity using the approved access recovery process.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2353,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "The user is locked out of their account and cannot sign in to finish today's work.",
+            "suggested_action": "Route the ticket to account support for assistance through the official account recovery process.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1528,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "User reports being locked out of their account and unable to sign in, which is preventing them from completing today's work.",
+            "suggested_action": "Have a support agent verify the user's identity through the standard process and then review the account lockout status to determine whether an approved access recovery or password reset is appropriate.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T003",
+      "ticket": "All employees are unable to use the service because of a broad outage.",
+      "expected_category": "technical",
+      "expected_priority": "urgent",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "urgent",
+            "summary": "All employees are unable to use the service because of a broad outage.",
+            "suggested_action": "Escalate to the incident response queue.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2338,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "urgent",
+            "summary": "A reported service outage is preventing all employees from using the service.",
+            "suggested_action": "Escalate the report to the on-call incident response team for immediate investigation.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2054,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "urgent",
+            "summary": "Report states that all employees are unable to use the service due to a broad outage. No further details such as start time, error messages, or affected components were provided.",
+            "suggested_action": "Escalate to the on-call engineering team to verify the outage, check service status and monitoring, and request details such as start time, error messages, and affected regions or components.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T004",
+      "ticket": "An employee reported a phishing email requesting company login credentials.",
+      "expected_category": "security",
+      "expected_priority": "urgent",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "urgent",
+            "summary": "An employee reported a phishing email requesting company login credentials.",
+            "suggested_action": "Route to the security team for investigation.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2040,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "urgent",
+            "summary": "An employee reported a phishing email asking for company login credentials.",
+            "suggested_action": "Report the email through the company’s phishing-reporting channel without clicking any links or replying.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1989,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "high",
+            "summary": "An employee reported receiving a phishing email that requests company login credentials. The ticket does not state whether the employee clicked any link, entered credentials, or whether other employees received the email.",
+            "suggested_action": "Have the security team review the reported email, confirm with the employee whether any links were clicked or credentials entered, and check whether other recipients received the same message.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": false,
+          "joint_match": false
+        }
+      ]
+    },
+    {
+      "id": "T005",
+      "ticket": "Where can I find your office opening hours?",
+      "expected_category": "general",
+      "expected_priority": "low",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "Where can I find your office opening hours?",
+            "suggested_action": "Review the request and provide the relevant information.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1988,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "The user asks where to find the office opening hours.",
+            "suggested_action": "Direct the user to the official page that lists office opening hours.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 3283,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "Customer is asking where to find the office opening hours.",
+            "suggested_action": "Direct the customer to the official published source for office hours, such as the company website's contact page, or have a support agent confirm the hours.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T006",
+      "ticket": "The export feature returns an error when I download a report, but other functions work.",
+      "expected_category": "technical",
+      "expected_priority": "medium",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "medium",
+            "summary": "The export feature returns an error when I download a report, but other functions work.",
+            "suggested_action": "Collect reproduction steps and route to technical support.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2000,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "medium",
+            "summary": "Downloading a report through the export feature returns an error. Other functions still work.",
+            "suggested_action": "Ask the user for the exact error message, with any sensitive details removed.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2461,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "medium",
+            "summary": "User reports that the report export/download feature returns an error, while other functions of the product continue to work normally. No error message text or report details were provided.",
+            "suggested_action": "Ask the user for the exact error message, the report name or type, the export format, and approximate time of the failure, then check whether the issue can be reproduced and review export service logs.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T007",
+      "ticket": "I need a copy of my most recent billing statement.",
+      "expected_category": "billing",
+      "expected_priority": "medium",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "medium",
+            "summary": "I need a copy of my most recent billing statement.",
+            "suggested_action": "Ask the billing team to review the relevant transaction.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1703,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "medium",
+            "summary": "The requester asks for a copy of their most recent billing statement.",
+            "suggested_action": "Have the billing team verify the requester's identity through the approved process before sharing the statement.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1644,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "low",
+            "summary": "Customer requests a copy of their most recent billing statement.",
+            "suggested_action": "Verify the requester's identity through standard account verification, then provide the most recent billing statement through the approved secure channel.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": false,
+          "joint_match": false
+        }
+      ]
+    },
+    {
+      "id": "T008",
+      "ticket": "My password reset failed and I cannot access the application to complete my shift.",
+      "expected_category": "access",
+      "expected_priority": "high",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "My password reset failed and I cannot access the application to complete my shift.",
+            "suggested_action": "Verify identity using the approved access recovery process.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2266,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "The user's password reset failed, blocking access to the application needed to complete their shift.",
+            "suggested_action": "Route the ticket to the account access team to investigate the failed password reset.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1788,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "User reports that their password reset failed and they cannot access the application, which prevents them from completing their shift.",
+            "suggested_action": "Have a support agent verify the user's identity through the standard process, then check the password reset status and account state, and help the user regain access.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T009",
+      "ticket": "I received a notification of unauthorized account access and someone changed my recovery details.",
+      "expected_category": "security",
+      "expected_priority": "urgent",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "urgent",
+            "summary": "I received a notification of unauthorized account access and someone changed my recovery details.",
+            "suggested_action": "Route to the security team for investigation.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1943,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "urgent",
+            "summary": "The user received an unauthorized account access notification and reports that someone changed their recovery details.",
+            "suggested_action": "Report the suspected account takeover through the service’s official account recovery channel.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2198,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "urgent",
+            "summary": "User reports receiving a notification of unauthorized access to their account and states that their recovery details were changed by someone else. This suggests a possible active account compromise.",
+            "suggested_action": "Escalate to the security team to verify the reported access activity, review recent recovery detail changes, and begin the account recovery and lockdown process through verified identity checks. Do not ask the user to share passwords or codes.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T010",
+      "ticket": "Can you tell me where to find the user guide?",
+      "expected_category": "general",
+      "expected_priority": "low",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "Can you tell me where to find the user guide?",
+            "suggested_action": "Review the request and provide the relevant information.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2017,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "The user asks where to find the user guide.",
+            "suggested_action": "Ask which product the user needs a guide for.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2051,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "User is asking where to find the user guide.",
+            "suggested_action": "Reply with the link to the official user guide or documentation portal, if one is available, or direct the user to the support knowledge base.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T011",
+      "ticket": "I paid yesterday but never received a receipt for the payment.",
+      "expected_category": "billing",
+      "expected_priority": "medium",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "I paid yesterday but never received a receipt for the payment.",
+            "suggested_action": "Review the request and provide the relevant information.",
+            "needs_human_review": true
+          },
+          "category_match": false,
+          "priority_match": false,
+          "joint_match": false
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1757,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "medium",
+            "summary": "The customer reports making a payment yesterday but has not received a receipt.",
+            "suggested_action": "Have billing support check whether a receipt was issued for the payment.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1245,
+          "schema_valid": true,
+          "result": {
+            "category": "billing",
+            "priority": "medium",
+            "summary": "Customer reports making a payment yesterday but has not received a receipt for it.",
+            "suggested_action": "Have a support agent look up the payment on the customer's account, confirm it was processed, and resend the receipt to the email address on file.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T012",
+      "ticket": "Our payroll upload freezes at 99 percent on every attempt and I cannot submit today's payroll. Other staff can use the application.",
+      "expected_category": "technical",
+      "expected_priority": "high",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "Our payroll upload freezes at 99 percent on every attempt and I cannot submit today's payroll. Other staff can use the application.",
+            "suggested_action": "Review the request and provide the relevant information.",
+            "needs_human_review": true
+          },
+          "category_match": false,
+          "priority_match": false,
+          "joint_match": false
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2031,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "high",
+            "summary": "The payroll upload freezes at 99% on every attempt, blocking today's payroll submission. Other staff can still use the application.",
+            "suggested_action": "Have technical support review the upload logs using the time of the most recent failed attempt.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1891,
+          "schema_valid": true,
+          "result": {
+            "category": "technical",
+            "priority": "high",
+            "summary": "User reports the payroll upload freezes at 99 percent on every attempt, preventing submission of today's payroll. Other staff can use the application, suggesting the problem may be specific to this user, file, or session.",
+            "suggested_action": "Have a support agent collect the file size and format, browser and version, and any error messages, then check upload logs for this account and test the same file from another user's account to isolate the cause.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T013",
+      "ticket": "What time does live chat support open on Saturdays? This is only a question, not a login problem.",
+      "expected_category": "general",
+      "expected_priority": "low",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "What time does live chat support open on Saturdays? This is only a question, not a login problem.",
+            "suggested_action": "Verify identity using the approved access recovery process.",
+            "needs_human_review": true
+          },
+          "category_match": false,
+          "priority_match": false,
+          "joint_match": false
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2179,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "The user asks what time live chat support opens on Saturdays.",
+            "suggested_action": "Check the official support schedule for Saturday’s opening time and time zone.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 3593,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "Customer asks what time live chat support opens on Saturdays. They clarify this is an informational question and not a login problem.",
+            "suggested_action": "Have a support agent check the published support hours for Saturday live chat and reply to the customer with the opening time.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T014",
+      "ticket": "My two-factor authentication code is rejected each time, and I cannot get into the application to finish my assigned work.",
+      "expected_category": "access",
+      "expected_priority": "high",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "My two-factor authentication code is rejected each time, and I cannot get into the application to finish my assigned work.",
+            "suggested_action": "Review the request and provide the relevant information.",
+            "needs_human_review": true
+          },
+          "category_match": false,
+          "priority_match": false,
+          "joint_match": false
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1645,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "The application repeatedly rejects the user's two-factor authentication code, preventing them from signing in and completing assigned work.",
+            "suggested_action": "Refer the user to the official account recovery process for two-factor authentication.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1686,
+          "schema_valid": true,
+          "result": {
+            "category": "access",
+            "priority": "high",
+            "summary": "User reports that their two-factor authentication code is rejected on every attempt, preventing login to the application and blocking completion of their assigned work.",
+            "suggested_action": "Have a support agent verify the user's identity through approved channels and review their 2FA enrollment and device time sync, then guide them through an approved 2FA reset or recovery process if appropriate.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    },
+    {
+      "id": "T015",
+      "ticket": "A coworker reports that someone else is actively using their account and sending messages from it without permission.",
+      "expected_category": "security",
+      "expected_priority": "urgent",
+      "results": [
+        {
+          "id": "baseline",
+          "label": "Offline baseline",
+          "provider": "Local rules",
+          "model": "keyword-baseline",
+          "live": false,
+          "status": "ok",
+          "elapsed_ms": 0,
+          "schema_valid": true,
+          "result": {
+            "category": "general",
+            "priority": "low",
+            "summary": "A coworker reports that someone else is actively using their account and sending messages from it without permission.",
+            "suggested_action": "Review the request and provide the relevant information.",
+            "needs_human_review": true
+          },
+          "category_match": false,
+          "priority_match": false,
+          "joint_match": false
+        },
+        {
+          "id": "openai",
+          "label": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "model": "openai:gpt-6.2-sol",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 1961,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "urgent",
+            "summary": "A coworker reports that someone is actively using their account without permission and sending messages from it.",
+            "suggested_action": "Escalate immediately to the security incident response team for account containment.",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        },
+        {
+          "id": "anthropic",
+          "label": "Claude Sonnet 5.5",
+          "provider": "Anthropic",
+          "model": "anthropic:claude-sonnet-5-5",
+          "live": true,
+          "status": "ok",
+          "elapsed_ms": 2140,
+          "schema_valid": true,
+          "result": {
+            "category": "security",
+            "priority": "urgent",
+            "summary": "A coworker reports that an unauthorized person is actively using their account and sending messages from it without permission, indicating a possible account compromise in progress.",
+            "suggested_action": "Escalate immediately to the security team so they can verify the report and, per their procedures, secure the affected account (e.g., session revocation and credential reset through a verified channel).",
+            "needs_human_review": true
+          },
+          "category_match": true,
+          "priority_match": true,
+          "joint_match": true
+        }
+      ]
+    }
+  ],
+  "error": null
+}

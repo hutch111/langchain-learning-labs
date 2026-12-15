@@ -17,11 +17,15 @@ from typing import Any
 
 from dotenv import load_dotenv
 from .triage import demo_triage, triage_with_model, validate_ticket
+from .batch import BatchStore, parse_csv
+import re
 
 WEB = Path(__file__).with_name("web")
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BODY = 48 * 1024
 RUN_SLOT = BoundedSemaphore(1)
+MAX_BATCH_BODY = 3 * 1024 * 1024 + 4096
+BATCHES = BatchStore()
 
 MODELS = {
     "baseline": {"label": "Offline baseline", "provider": "Local rules", "model": "keyword-baseline"},
@@ -52,6 +56,21 @@ def validate_request(payload: Any) -> tuple[str, list[str]]:
             or len(set(selected)) != len(selected)):
         raise ValueError("Choose one or more distinct supported models.")
     return ticket, selected
+
+
+def validate_batch_request(payload: Any) -> tuple[list[dict], list[dict]]:
+    if not isinstance(payload, dict) or set(payload) != {"csv", "models", "confirm_live"}:
+        raise ValueError("Provide labeled CSV, selected models, and live-call confirmation.")
+    rows = parse_csv(payload["csv"])
+    _, selected = validate_request({"ticket": rows[0]["ticket"], "models": payload["models"]})
+    if not isinstance(payload["confirm_live"], bool):
+        raise ValueError("Live-call confirmation must be a boolean.")
+    if any(m != "baseline" for m in selected) and not payload["confirm_live"]:
+        raise ValueError("Confirm that live calls may incur charges before running a batch.")
+    models = [m for m in model_config() if m["id"] in selected]
+    if any(not m["ready"] for m in models):
+        raise ValueError("A selected model is not configured. Check local API settings.")
+    return rows, models
 
 
 def safe_error(exc: Exception) -> str:
@@ -145,9 +164,26 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if self.path == "/api/config":
             self._json(200, {"models": model_config()})
             return
+        job_path = re.fullmatch(r"/api/batch/([a-f0-9]{32})", self.path)
+        if job_path:
+            job = BATCHES.get(job_path[1])
+            self._json(200, job.snapshot()) if job else self._json(404, {"error": "Batch not found or expired."})
+            return
+        if self.path == "/examples/batch-live-results.json":
+            data = json.loads((ROOT / "examples" / "batch-live-results.json").read_text())
+            self._json(200, data)
+            return
+        if self.path == "/examples/batch-tickets.csv":
+            data = (ROOT / "examples" / "batch-tickets.csv").read_bytes()
+            self._headers(200, "text/csv; charset=utf-8", len(data))
+            self.wfile.write(data)
+            return
         assets = {"/": ("index.html", "text/html; charset=utf-8"),
                   "/styles.css": ("styles.css", "text/css; charset=utf-8"),
-                  "/app.js": ("app.js", "text/javascript; charset=utf-8")}
+                  "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+                  "/batch": ("batch.html", "text/html; charset=utf-8"),
+                  "/batch.css": ("batch.css", "text/css; charset=utf-8"),
+                  "/batch.js": ("batch.js", "text/javascript; charset=utf-8")}
         if self.path not in assets:
             self._json(404, {"error": "Not found."})
             return
@@ -159,7 +195,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         if not self._same_origin(post=True):
             return
-        if self.path != "/api/triage":
+        cancel_path = re.fullmatch(r"/api/batch/([a-f0-9]{32})/cancel", self.path)
+        if self.path not in {"/api/triage", "/api/batch/validate", "/api/batch/start"} and not cancel_path:
             self._json(404, {"error": "Not found."})
             return
         if self.headers.get_content_type() != "application/json":
@@ -170,11 +207,38 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except ValueError:
             self._json(411, {"error": "Content-Length is required."})
             return
-        if not 0 < length <= MAX_BODY:
+        limit = MAX_BATCH_BODY if self.path in {"/api/batch/validate", "/api/batch/start"} else MAX_BODY
+        if not 0 < length <= limit:
             self._json(413, {"error": "Request is empty or too large."})
             return
         try:
-            ticket, models = validate_request(json.loads(self.rfile.read(length)))
+            payload = json.loads(self.rfile.read(length))
+            if self.path == "/api/batch/validate":
+                if not isinstance(payload, dict) or set(payload) != {"csv"}:
+                    raise ValueError("Provide labeled CSV.")
+                rows = parse_csv(payload["csv"])
+                self._json(200, {"rows": rows, "total": len(rows)})
+                return
+            if self.path == "/api/batch/start":
+                rows, models = validate_batch_request(payload)
+                try:
+                    job = BATCHES.start(rows, models, compare_models, RUN_SLOT)
+                except RuntimeError:
+                    self._json(429, {"error": "Another evaluation is running. Wait for it to finish."})
+                    return
+                self._json(202, job.snapshot())
+                return
+            if cancel_path:
+                if payload != {}:
+                    raise ValueError("Send an empty JSON object to cancel.")
+                job = BATCHES.get(cancel_path[1])
+                if not job:
+                    self._json(404, {"error": "Batch not found or expired."})
+                    return
+                job.request_cancel()
+                self._json(200, job.snapshot())
+                return
+            ticket, models = validate_request(payload)
         except (ValueError, UnicodeDecodeError) as exc:
             self._json(400, {"error": str(exc) if not isinstance(exc, (json.JSONDecodeError, UnicodeDecodeError)) else "Invalid JSON."})
             return

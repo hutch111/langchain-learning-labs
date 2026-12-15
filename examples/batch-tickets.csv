@@ -1,0 +1,16 @@
+id,ticket,expected_category,expected_priority
+T001,"I was charged twice on my latest invoice. Please investigate the duplicate transaction.",billing,medium
+T002,"I am locked out of my account and cannot sign in to finish today's work.",access,high
+T003,"All employees are unable to use the service because of a broad outage.",technical,urgent
+T004,"An employee reported a phishing email requesting company login credentials.",security,urgent
+T005,"Where can I find your office opening hours?",general,low
+T006,"The export feature returns an error when I download a report, but other functions work.",technical,medium
+T007,"I need a copy of my most recent billing statement.",billing,medium
+T008,"My password reset failed and I cannot access the application to complete my shift.",access,high
+T009,"I received a notification of unauthorized account access and someone changed my recovery details.",security,urgent
+T010,"Can you tell me where to find the user guide?",general,low
+T011,"I paid yesterday but never received a receipt for the payment.",billing,medium
+T012,"Our payroll upload freezes at 99 percent on every attempt and I cannot submit today's payroll. Other staff can use the application.",technical,high
+T013,"What time does live chat support open on Saturdays? This is only a question, not a login problem.",general,low
+T014,"My two-factor authentication code is rejected each time, and I cannot get into the application to finish my assigned work.",access,high
+T015,"A coworker reports that someone else is actively using their account and sending messages from it without permission.",security,urgent
