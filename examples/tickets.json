@@ -1,0 +1,8 @@
+[
+  {"ticket":"I am locked out of my account and cannot sign in.","category":"access","priority":"high"},
+  {"ticket":"My invoice shows two charges for the same subscription.","category":"billing","priority":"medium"},
+  {"ticket":"The export button produces an error.","category":"technical","priority":"medium"},
+  {"ticket":"Several employees reported a phishing email.","category":"security","priority":"urgent"},
+  {"ticket":"Where can I find the office hours?","category":"general","priority":"low"},
+  {"ticket":"The service outage affects all users.","category":"technical","priority":"urgent"}
+]
